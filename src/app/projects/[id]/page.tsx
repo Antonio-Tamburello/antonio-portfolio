@@ -1,3 +1,4 @@
+import { Accented } from '@/components/site/accented';
 import { ButtonLink, ChipList, Eyebrow, PageContainer, Tile } from '@/components/site/bento';
 import { JsonLd } from '@/components/site/json-ld';
 import { mdxComponents } from '@/components/site/mdx-components';
@@ -112,7 +113,9 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           </h1>
           <p className="text-lg text-muted-foreground">{project.description}</p>
           {project.longDescription && (
-            <p className="max-w-[720px] leading-relaxed">{project.longDescription}</p>
+            <p className="max-w-[720px] leading-relaxed">
+              <Accented text={project.longDescription} />
+            </p>
           )}
           <div className="flex flex-wrap gap-2.5 pt-2">
             {project.demoUrl && (

@@ -3,7 +3,8 @@
     "id": "billmeter",
     "title": "BillMeter",
     "description": "Extract data from Italian utility bills with any LLM, and measure it field by field.",
-    "longDescription": "A model-agnostic extractor for electricity and gas bills, built around an evaluation harness: every model and every prompt change is graded on the same documents, field by field, with dangerous errors (wrong or invented values) counted separately from visible ones. Runs locally with Ollama or with any hosted provider. Measured on a reproducible synthetic benchmark and on real bills that never left the machine.",
+    "longDescription": "A model-agnostic extractor for electricity and gas bills, built around an evaluation harness: every model and every prompt change is graded on the same documents, field by field, with dangerous errors (wrong or invented values) counted separately from visible ones. Runs locally with Ollama or with any hosted provider. Measured on a reproducible synthetic benchmark and on real bills that never left the machine. The same method, applied at work to a production bill reader, took fields read correctly from [[82% → 98%]] and cut the cost per bill by [[42%]] across the pipeline, [[91%]] on the OpenAI step.",
+    "teaser": "Used at work on a production bill reader: fields read correctly [[82% → 98%]], cost per bill [[−42%]].",
     "image": "/images/billmeter/report-local.png",
     "technologies": [
       "Python",

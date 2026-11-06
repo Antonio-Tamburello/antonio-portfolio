@@ -1,3 +1,4 @@
+import { Accented } from '@/components/site/accented';
 import { ChipList, Eyebrow, PageContainer, Tile } from '@/components/site/bento';
 import { PageIntro } from '@/components/site/page-intro';
 import { formatPeriod, getExperiences, getProfile } from '@/content/load';
@@ -68,7 +69,9 @@ export default async function ExperiencePage() {
                   {role.achievements.length > 0 && (
                     <ul className="flex list-disc flex-col gap-2 pl-[18px] text-[15px] leading-relaxed">
                       {role.achievements.map((point) => (
-                        <li key={point}>{point}</li>
+                        <li key={point}>
+                          <Accented text={point} />
+                        </li>
                       ))}
                     </ul>
                   )}

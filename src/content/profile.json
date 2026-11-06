@@ -34,10 +34,14 @@
   "aiWork": [
     {
       "title": "Bill data extraction with LLMs",
-      "description": "Structured data pulled from Italian electricity and gas bills by an LLM, available to every Reset user.",
-      "tags": ["LLM", "Structured output", "Angular"],
+      "description": "Structured data pulled from Italian electricity and gas bills by two LLMs in parallel, available to every Reset user. I measured it field by field with BillMeter, my open-source harness, then changed prompt and model: fields read correctly went from [[82% → 98%]], and the cost per bill fell [[42%]] across the pipeline, [[91%]] on the OpenAI step.",
+      "tags": ["LLM", "Structured output", "Evals", "Angular"],
       "icon": "FileText",
-      "context": "@Reset · live for all users"
+      "context": "@Reset · live for all users",
+      "cta": {
+        "label": "See the before and after, field by field",
+        "href": "/projects/billmeter#in-production"
+      }
     },
     {
       "title": "RAG assistant, end to end",

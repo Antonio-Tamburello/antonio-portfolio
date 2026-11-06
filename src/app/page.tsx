@@ -1,12 +1,12 @@
 import {
   ButtonLink,
-  ChipList,
   Eyebrow,
   HighlightedText,
   PageContainer,
   SectionHeader,
   Tile,
 } from '@/components/site/bento';
+import { AiWorkCard } from '@/components/site/ai-work-card';
 import { JsonLd } from '@/components/site/json-ld';
 import { ProjectTile } from '@/components/site/project-tile';
 import { site } from '@/config/site';
@@ -109,30 +109,15 @@ export default async function HomePage() {
             <p className="max-w-[720px] text-muted-foreground">{profile.aiWorkNote}</p>
           )}
         </div>
-        <div className="flex flex-wrap gap-3.5">
-          {profile.aiWork.map((item) => {
-            const Icon = (item.icon && icons[item.icon]) || Sparkles;
-            return (
-              <Tile key={item.title} className="min-h-[230px] flex-[1_1_340px] gap-4">
-                <div className="flex items-center justify-between gap-3">
-                  <span className="flex size-12 items-center justify-center rounded-[14px] bg-chip">
-                    <Icon className="size-[22px]" aria-hidden />
-                  </span>
-                  {item.context && (
-                    <Eyebrow className="text-muted-foreground opacity-100">{item.context}</Eyebrow>
-                  )}
-                </div>
-                <h3 className="text-[23px] font-semibold">{item.title}</h3>
-                <p className="leading-relaxed text-muted-foreground">{item.description}</p>
-                <ChipList items={item.tags} className="mt-auto" />
-                {item.url && (
-                  <ButtonLink href={item.url} className="self-start">
-                    See it ↗
-                  </ButtonLink>
-                )}
-              </Tile>
-            );
-          })}
+        {/* A grid, so each card can align its rows with the others (subgrid). */}
+        <div className="grid gap-3.5 md:grid-cols-2">
+          {profile.aiWork.map((item) => (
+            <AiWorkCard
+              key={item.title}
+              item={item}
+              Icon={(item.icon && icons[item.icon]) || Sparkles}
+            />
+          ))}
         </div>
       </section>
 

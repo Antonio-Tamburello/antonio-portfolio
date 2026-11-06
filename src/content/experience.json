@@ -10,6 +10,7 @@
         "current": true,
         "achievements": [
           "Act as the bridge between the business and a cross-functional team of 11 engineers (5 frontend, 5 backend, 1 DevOps) across 7–8 products",
+          "Using [BillMeter](/projects/billmeter), my open-source evaluation harness, to measure every prompt and model change, raised the production LLM bill reader from [[82% → 98%]] fields read correctly on 44 real bills, and cut the cost per bill by [[42%]] ([[91%]] on the OpenAI step)",
           "Run discovery with stakeholders and departments, turning business needs into clear requirements, acceptance criteria and a prioritized backlog",
           "Own release quality end to end: test strategy, release verification and production checks",
           "Stay hands-on: I still write production code, designing and building features and AI integrations alongside the team",
@@ -17,6 +18,7 @@
         ],
         "technologies": [
           "Generative AI",
+          "LLM evaluation",
           "RAG",
           "TypeScript",
           "Business Analysis",

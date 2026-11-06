@@ -1,3 +1,4 @@
+import { Accented } from './accented';
 import type { Project } from '@/content/schemas';
 import { Eyebrow, Tile, TileCta } from './bento';
 
@@ -20,6 +21,11 @@ export function ProjectTile({ project, className }: { project: Project; classNam
       <span className="text-[15px] leading-relaxed text-muted-foreground">
         {project.description}
       </span>
+      {project.teaser && (
+        <span className="text-[15px] leading-relaxed text-muted-foreground">
+          <Accented text={project.teaser} />
+        </span>
+      )}
       <TileCta>View project</TileCta>
     </Tile>
   );

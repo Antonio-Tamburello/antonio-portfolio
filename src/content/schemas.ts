@@ -37,6 +37,7 @@ export const ProfileSchema = z.object({
   aiWork: z.array(
     z.object({
       title: z.string(),
+      /** Text between [[ and ]] is drawn in the theme colour (e.g. a measured result). */
       description: z.string(),
       tags: z.array(z.string()).default([]),
       icon: z.string().optional(),
@@ -44,6 +45,8 @@ export const ProfileSchema = z.object({
       context: z.string().optional(),
       /** Optional public link (demo, repo, article). */
       url: z.string().optional(),
+      /** Makes the whole card a link, with this call to action at the bottom. */
+      cta: z.object({ label: z.string(), href: z.string() }).optional(),
     }),
   ),
   /** Short line under the "AI in production" title. */
@@ -65,7 +68,10 @@ export const ProjectSchema = z.object({
   id: z.string(),
   title: z.string(),
   description: z.string(),
+  /** Shown on the project page. Text between [[ and ]] is drawn in the theme colour. */
   longDescription: z.string().optional(),
+  /** Optional short line on the project cards, e.g. a measured result. [[ ]] as above. */
+  teaser: z.string().optional(),
   image: z.string().optional(),
   technologies: z.array(z.string()),
   githubUrl: z.string().nullable().optional(),

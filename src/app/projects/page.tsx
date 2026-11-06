@@ -1,4 +1,5 @@
 import { ChipList, Eyebrow, PageContainer, Tile, TileCta } from '@/components/site/bento';
+import { Accented } from '@/components/site/accented';
 import { PageIntro } from '@/components/site/page-intro';
 import { ProjectTile } from '@/components/site/project-tile';
 import { getProfile, getProjects } from '@/content/load';
@@ -28,12 +29,13 @@ export default async function ProjectsPage() {
 
       <section className="flex flex-wrap gap-3.5 pt-3.5">
         {spotlight && (
+          // Full-width tile: the text takes the width, tags and link share the bottom row.
           <Tile
             variant="inverted"
             href={`/projects/${spotlight.id}`}
-            className="flex-[1_1_100%] flex-row flex-wrap items-end justify-between gap-6 p-7 sm:p-12"
+            className="flex-[1_1_100%] gap-6 p-7 sm:p-12"
           >
-            <span className="flex flex-[1_1_420px] flex-col gap-3.5">
+            <span className="flex flex-col gap-3.5">
               {spotlight.label && (
                 <span className="self-start rounded-lg bg-brand px-2.5 py-1.5 font-mono text-xs uppercase text-brand-foreground">
                   {spotlight.label}
@@ -42,15 +44,17 @@ export default async function ProjectsPage() {
               <span className="text-[clamp(30px,3.6vw,46px)] font-bold tracking-tight">
                 {spotlight.title}
               </span>
-              <span className="max-w-[560px] text-[17px] leading-relaxed opacity-75">
-                {spotlight.description} {spotlight.longDescription}
+              <span className="max-w-[880px] text-[17px] leading-relaxed opacity-75">
+                {spotlight.description} {spotlight.longDescription?.replace(/\[\[|\]\]/g, '')}
               </span>
-              <TileCta>View project</TileCta>
             </span>
-            <ChipList
-              items={spotlight.technologies}
-              chipClassName="border border-current bg-transparent"
-            />
+            <span className="flex flex-wrap items-end justify-between gap-4">
+              <TileCta className="mt-0 pt-0">View project</TileCta>
+              <ChipList
+                items={spotlight.technologies}
+                chipClassName="border border-current bg-transparent"
+              />
+            </span>
           </Tile>
         )}
 
@@ -77,6 +81,11 @@ export default async function ProjectsPage() {
               <span className="text-[15px] leading-relaxed text-muted-foreground">
                 {project.description}
               </span>
+              {project.teaser && (
+                <span className="text-[15px] leading-relaxed text-muted-foreground">
+                  <Accented text={project.teaser} />
+                </span>
+              )}
               <ChipList items={project.technologies.slice(0, 3)} className="mt-1" />
               <TileCta>View project</TileCta>
             </span>

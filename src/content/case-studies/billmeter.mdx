@@ -167,6 +167,110 @@ too large. My generator never produced that layout, because it never occurred to
   value, like a tax code, is stored as an HMAC, so the grader can check it without it ever being
   written down.
 
+<h2 id="in-production" className="mb-6 mt-12 scroll-mt-24 text-3xl font-bold tracking-tight">Used in production</h2>
+
+BillMeter started as a side project, but the method is the point. At work I own the quality of an
+LLM bill reader that runs in production for every user: two models in parallel, OpenAI and Gemini,
+reading real Italian bills. I measured it the BillMeter way, field by field against what the bill
+says, on the same 44 real bills, before and after changing the prompt and the OpenAI model.
+
+<div className="overflow-x-auto mb-8">
+  <table className="w-full text-left text-base border-collapse">
+    <thead>
+      <tr>
+        <th className="border-b border-border py-2 pr-4 font-semibold">Field</th>
+        <th className="border-b border-border py-2 pr-4 font-semibold">Before</th>
+        <th className="border-b border-border py-2 pr-4 font-semibold">After</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border-b border-border/50 py-2 pr-4 text-muted-foreground">Annual consumption (calculated)</td>
+        <td className="border-b border-border/50 py-2 pr-4 text-muted-foreground">8/20</td>
+        <td className="border-b border-border/50 py-2 pr-4 font-semibold text-brand">18/20</td>
+      </tr>
+      <tr>
+        <td className="border-b border-border/50 py-2 pr-4 text-muted-foreground">Annual consumption (on the bill)</td>
+        <td className="border-b border-border/50 py-2 pr-4 text-muted-foreground">10/15</td>
+        <td className="border-b border-border/50 py-2 pr-4 font-semibold text-brand">15/15</td>
+      </tr>
+      <tr>
+        <td className="border-b border-border/50 py-2 pr-4 text-muted-foreground">Meter power</td>
+        <td className="border-b border-border/50 py-2 pr-4 text-muted-foreground">11/15</td>
+        <td className="border-b border-border/50 py-2 pr-4 font-semibold text-brand">14/15</td>
+      </tr>
+      <tr>
+        <td className="border-b border-border/50 py-2 pr-4 text-muted-foreground">Tax code</td>
+        <td className="border-b border-border/50 py-2 pr-4 text-muted-foreground">13/16</td>
+        <td className="border-b border-border/50 py-2 pr-4 font-semibold text-brand">16/16</td>
+      </tr>
+      <tr>
+        <td className="border-b border-border/50 py-2 pr-4 text-muted-foreground">POD (electricity supply point)</td>
+        <td className="border-b border-border/50 py-2 pr-4 text-muted-foreground">14/15</td>
+        <td className="border-b border-border/50 py-2 pr-4 font-semibold text-brand">15/15</td>
+      </tr>
+      <tr>
+        <td className="border-b border-border/50 py-2 pr-4 text-muted-foreground">PDR (gas supply point)</td>
+        <td className="border-b border-border/50 py-2 pr-4 text-muted-foreground">15/16</td>
+        <td className="border-b border-border/50 py-2 pr-4 font-semibold text-brand">16/16</td>
+      </tr>
+      <tr>
+        <td className="border-b border-border/50 py-2 pr-4 text-muted-foreground">Bill type</td>
+        <td className="border-b border-border/50 py-2 pr-4 text-muted-foreground">15/16</td>
+        <td className="border-b border-border/50 py-2 pr-4 font-semibold text-brand">16/16</td>
+      </tr>
+      <tr>
+        <td className="border-b border-border/50 py-2 pr-4 text-muted-foreground">Holder name</td>
+        <td className="border-b border-border/50 py-2 pr-4 text-muted-foreground">14/15</td>
+        <td className="border-b border-border/50 py-2 pr-4 font-semibold text-brand">15/15</td>
+      </tr>
+      <tr>
+        <td className="border-b border-border/50 py-2 pr-4 text-muted-foreground">Installation address</td>
+        <td className="border-b border-border/50 py-2 pr-4 text-muted-foreground">20/21</td>
+        <td className="border-b border-border/50 py-2 pr-4 font-semibold text-brand">21/21</td>
+      </tr>
+      <tr>
+        <td className="border-b border-border/50 py-2 pr-4 text-muted-foreground">Resident</td>
+        <td className="border-b border-border/50 py-2 pr-4 text-muted-foreground">15/15</td>
+        <td className="border-b border-border/50 py-2 pr-4 text-muted-foreground">15/15</td>
+      </tr>
+      <tr>
+        <td className="border-b border-border/50 py-2 pr-4 text-muted-foreground"><strong>All fields</strong></td>
+        <td className="border-b border-border/50 py-2 pr-4 text-muted-foreground"><strong>135/164 · 82.3 %</strong></td>
+        <td className="border-b border-border/50 py-2 pr-4 font-semibold text-brand">161/164 · 98.2 %</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div className="overflow-x-auto mb-8">
+  <table className="w-full text-left text-base border-collapse">
+    <thead>
+      <tr>
+        <th className="border-b border-border py-2 pr-4 font-semibold">Cost per bill</th>
+        <th className="border-b border-border py-2 pr-4 font-semibold">Change</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border-b border-border/50 py-2 pr-4 text-muted-foreground">OpenAI step</td>
+        <td className="border-b border-border/50 py-2 pr-4 font-semibold text-brand">−90.7 %</td>
+      </tr>
+      <tr>
+        <td className="border-b border-border/50 py-2 pr-4 text-muted-foreground"><strong>Whole pipeline</strong></td>
+        <td className="border-b border-border/50 py-2 pr-4 font-semibold text-brand">−41.7 %</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+A single score would have hidden where the gain came from: the calculated annual consumption was the
+worst field by far (8 out of 20) and became one of the main gains, while a field like residency was
+already right and stayed right.
+
+*44 bills is a small sample, and the result still has to be confirmed on a fresh set. The bills,
+the prompts and the production code stay private; the numbers above are the measurement.*
+
 ## Limits
 
 - **Eight real documents is a small set**, and the `v2` rules were written after looking at them:
