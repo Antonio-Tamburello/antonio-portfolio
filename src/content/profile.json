@@ -1,7 +1,7 @@
 {
   "name": "Antonio Tamburello",
   "headline": "Applied AI & LLM Integrations",
-  "title": "Technical BA & QA Lead @ Reset · ex Lead Frontend Engineer",
+  "title": "Technical BA & QA Lead @ uBroker · ex Lead Frontend Engineer",
   "tagline": {
     "before": "I turn customer problems into AI that works in ",
     "highlight": "production",
@@ -17,7 +17,7 @@
   "cards": [
     {
       "label": "Now",
-      "title": "Technical BA & QA Lead @ Reset",
+      "title": "Technical BA & QA Lead @ uBroker",
       "text": "The bridge between the business and an 11-engineer team across 7–8 products. Still writing production code."
     },
     {
@@ -34,10 +34,10 @@
   "aiWork": [
     {
       "title": "Bill data extraction with LLMs",
-      "description": "Structured data pulled from Italian electricity and gas bills by two LLMs in parallel, available to every Reset user. I measured it field by field with BillMeter, my open-source harness, then changed prompt and model: fields read correctly went from [[82% → 98%]], and the cost per bill fell [[42%]] across the pipeline, [[91%]] on the OpenAI step.",
+      "description": "Structured data pulled from Italian electricity and gas bills by two LLMs in parallel, available to every Reset customer. I measured it field by field with BillMeter, my open-source harness, then changed prompt and model: fields read correctly went from [[82% → 98%]], and the cost per bill fell [[42%]] across the pipeline, [[91%]] on the OpenAI step.",
       "tags": ["LLM", "Structured output", "Evals", "Angular"],
       "icon": "FileText",
-      "context": "@Reset · live for all users",
+      "context": "@Reset, a uBroker company · live for all users",
       "cta": {
         "label": "See the before and after, field by field",
         "href": "/projects/billmeter#in-production"
@@ -48,7 +48,7 @@
       "description": "Built the knowledge base and wired the frontend and backend of a third-party RAG assistant, available to customers in their private area.",
       "tags": ["RAG", "Knowledge base", "TypeScript"],
       "icon": "ScanSearch",
-      "context": "@Reset · live in the customer area"
+      "context": "@Reset, a uBroker company · live in the customer area"
     }
   ],
   "stack": [

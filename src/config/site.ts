@@ -23,7 +23,7 @@ export const site = {
   seo: {
     title: 'Antonio Tamburello — Applied AI & LLM Integrations',
     description:
-      'I turn customer problems into AI that works in production. Technical BA & QA Lead at Reset, ex Lead Frontend Engineer.',
+      'I turn customer problems into AI that works in production. Technical BA & QA Lead at uBroker, ex Lead Frontend Engineer.',
     keywords: [
       'Applied AI',
       'LLM Integrations',

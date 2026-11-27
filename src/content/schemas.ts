@@ -41,7 +41,7 @@ export const ProfileSchema = z.object({
       description: z.string(),
       tags: z.array(z.string()).default([]),
       icon: z.string().optional(),
-      /** Where it was built, e.g. "At Reset · internal tool". */
+      /** Where it was built, e.g. "At uBroker · internal tool". */
       context: z.string().optional(),
       /** Optional public link (demo, repo, article). */
       url: z.string().optional(),
